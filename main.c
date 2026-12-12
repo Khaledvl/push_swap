@@ -6,7 +6,7 @@
 /*   By: kothman <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 16:27:01 by kothman           #+#    #+#             */
-/*   Updated: 2026/12/12 16:27:08 by kothman          ###   ########.fr       */
+/*   Updated: 2026/12/12 16:30:55 by kothman          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,13 +14,17 @@
 
 int	main(int argc, char **argv)
 {
-	int	i;
+	char	**args;
 
-	i = 1;
-	while (i < argc)
-	{
-		ft_putendl_fd(argv[i], 1);
-		i++;
-	}
+	if (argc < 2)
+		return (0);
+	if (argc == 2)
+		args = ft_split(argv[1], ' ');
+	else
+		args = argv + 1;
+	if (!args || !args[0])
+		error_exit();
+	check_args(args);
+	ft_putendl_fd("OK", 1);
 	return (0);
 }
