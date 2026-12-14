@@ -1,7 +1,7 @@
 NAME	= push_swap
 CC		= cc
 CFLAGS	= -Wall -Wextra -Werror
-SRCS	= main.c parse.c
+SRCS	= main.c parse.c stack.c utils.c
 OBJS	= $(SRCS:.c=.o)
 LIBFT	= libft/libft.a
 
