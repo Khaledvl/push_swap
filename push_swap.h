@@ -6,7 +6,7 @@
 /*   By: kothman <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 16:25:08 by kothman           #+#    #+#             */
-/*   Updated: 2026/12/12 16:30:27 by kothman          ###   ########.fr       */
+/*   Updated: 2026/12/14 14:20:20 by kothman          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,6 +38,12 @@ void				rrb(t_node **b);
 void				rrr(t_node **a, t_node **b);
 void				error_exit(void);
 long				ft_atol(char *s);
-void				check_args(char **args);
+int					check_args(char **args);
+t_node				*build_stack(char **args);
+void				assign_index(t_node *stack);
+void				free_stack(t_node **stack);
+int					is_sorted(t_node *stack);
+int					stack_size(t_node *stack);
+void				free_split(char **arr);
 
 #endif

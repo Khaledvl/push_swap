@@ -6,7 +6,7 @@
 /*   By: kothman <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 16:29:13 by kothman           #+#    #+#             */
-/*   Updated: 2026/12/12 16:29:32 by kothman          ###   ########.fr       */
+/*   Updated: 2026/12/14 14:21:12 by kothman          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,7 +81,7 @@ static int	has_duplicates(char **args)
 	return (0);
 }
 
-void	check_args(char **args)
+int	check_args(char **args)
 {
 	int		i;
 	long	n;
@@ -90,12 +90,13 @@ void	check_args(char **args)
 	while (args[i])
 	{
 		if (!is_number(args[i]))
-			error_exit();
+			return (0);
 		n = ft_atol(args[i]);
 		if (n < INT_MIN || n > INT_MAX)
-			error_exit();
+			return (0);
 		i++;
 	}
 	if (has_duplicates(args))
-		error_exit();
+		return (0);
+	return (1);
 }
