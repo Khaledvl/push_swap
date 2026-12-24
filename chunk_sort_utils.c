@@ -1,34 +1,24 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   operation_utiles_2.c                               :+:      :+:    :+:   */
+/*   chunk_sort_helper.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: abdallmo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/13 10:28:42 by abdallmo          #+#    #+#             */
-/*   Updated: 2026/12/13 17:52:23 by abdallmo         ###   ########.fr       */
+/*   Created: 2026/12/22 10:42:16 by abdallmo          #+#    #+#             */
+/*   Updated: 2026/12/22 13:20:47 by abdallmo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "push_swap.h"
 
-void	rrr(t_stack **a_stack, t_stack **b_stack)
+int	ft_sqrt(int nb)
 {
-	rra(a_stack);
-	rrb(b_stack);
-	write(1, "rrr\n", 4);
-}
+	int	i;
 
-unsigned int	ft_lstsize(t_stack *lst)
-{
-	unsigned int	counter;
-
-	if (!lst)
+	if (nb <= 0)
 		return (0);
-	counter = 0;
-	while (lst != NULL)
-	{
-		lst = lst->next;
-		counter++;
-	}
-	return (counter);
+	i = 1;
+	while (i * i < nb)
+		i++;
+	return (i);
 }

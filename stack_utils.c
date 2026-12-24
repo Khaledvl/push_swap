@@ -11,7 +11,7 @@
 /* ************************************************************************** */
 #include "push_swap.h"
 
-t_stack	*ft_lstlast(t_stack *lst)
+t_node	*stack_last(t_node *lst)
 {
 	if (!lst)
 		return (NULL);
@@ -20,9 +20,9 @@ t_stack	*ft_lstlast(t_stack *lst)
 	return (lst);
 }
 
-void	ft_lstadd_back(t_stack **lst, t_stack *new)
+void	stack_add_back(t_node **lst, t_node *new)
 {
-	t_stack	*last;
+	t_node	*last;
 
 	if (!lst || !new)
 		return ;
@@ -31,15 +31,15 @@ void	ft_lstadd_back(t_stack **lst, t_stack *new)
 		*lst = new;
 		return ;
 	}
-	last = ft_lstlast(*lst);
+	last = stack_last(*lst);
 	last->next = new;
 }
 
-t_stack	*ft_lstnew(int content)
+t_node	*stack_new(int content)
 {
-	t_stack	*node;
+	t_node	*node;
 
-	node = malloc(sizeof(t_stack));
+	node = malloc(sizeof(t_node));
 	if (!node)
 		return (NULL);
 	node->value = content;
@@ -47,7 +47,7 @@ t_stack	*ft_lstnew(int content)
 	return (node);
 }
 
-void	ft_lstadd_front(t_stack **lst, t_stack *new)
+void	stack_add_front(t_node **lst, t_node *new)
 {
 	if (!lst || !new)
 		return ;
@@ -55,10 +55,10 @@ void	ft_lstadd_front(t_stack **lst, t_stack *new)
 	*lst = new;
 }
 
-void	del_last_lst(t_stack *st)
+void	del_stack(t_node *st)
 {
-	t_stack	*curr;
-	t_stack	*prev;
+	t_node	*curr;
+	t_node	*prev;
 
 	curr = st;
 	prev = st;

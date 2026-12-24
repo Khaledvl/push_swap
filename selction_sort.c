@@ -6,14 +6,14 @@
 /*   By: abdallmo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 15:59:26 by abdallmo          #+#    #+#             */
-/*   Updated: 2026/12/14 11:08:34 by abdallmo         ###   ########.fr       */
+/*   Updated: 2026/12/22 13:18:25 by abdallmo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "push_swap.h"
 /*
-void free_stack(t_stack **st)
+void free_stack(t_node **st)
 {
-	t_stack *temp;
+	t_node *temp;
 	while (*st)
 	{
 		temp = *st;
@@ -22,10 +22,10 @@ void free_stack(t_stack **st)
 	}
 }
 */
-int	check_sort(t_stack **a_stack)
+int	check_sort(t_node **a_stack)
 {
-	t_stack	*temp_1;
-	t_stack	*temp_2;
+	t_node	*temp_1;
+	t_node	*temp_2;
 
 	temp_1 = *a_stack;
 	while (temp_1->next != NULL)
@@ -38,18 +38,10 @@ int	check_sort(t_stack **a_stack)
 	return (1);
 }
 
-void	two_num_in_stack(t_stack **a_stack)
-{
-	t_stack	*temp;
-
-	temp = (*a_stack)->next;
-	sa(a_stack);
-}
-
-int	min_stack(t_stack **st)
+int	min_stack(t_node **st)
 {
 	int		min;
-	t_stack	*temp;
+	t_node	*temp;
 
 	temp = *st;
 	min = ((temp)->value);
@@ -62,21 +54,21 @@ int	min_stack(t_stack **st)
 	return (min);
 }
 
-void	selction_sort(t_stack **a_stack, t_stack **b_stack)
+void	selction_sort(t_node **a_stack, t_node **b_stack)
 {
 	int				min;
 	unsigned int	i;
 	unsigned int	size;
 
 	i = 0;
-	size = ft_lstsize(*a_stack);
+	size = stack_size(*a_stack);
 	if (!*a_stack || (*a_stack)->next == NULL)
 		return ;
 	if (check_sort(a_stack))
 		return ;
 	if ((*a_stack)->next->next == NULL)
 	{
-		two_num_in_stack(a_stack);
+		sa(a_stack);
 		return ;
 	}
 	while (i < size)
@@ -90,19 +82,68 @@ void	selction_sort(t_stack **a_stack, t_stack **b_stack)
 	while (*b_stack)
 		pa(a_stack, b_stack);
 }
-
+/*
 int main(void)
 {
-	t_stack *head = NULL;
-	t_stack *head2 = NULL;
+	t_node *head = NULL;
+	t_node *head2 = NULL;
 
-	ft_lstadd_front(&head,ft_lstnew(10));
-	ft_lstadd_front(&head,ft_lstnew(20));
-	ft_lstadd_front(&head,ft_lstnew(30));
-	ft_lstadd_front(&head,ft_lstnew(40));
-	ft_lstadd_front(&head,ft_lstnew(50));
+
+
+	stack_add_front(&head,stack_new(10));
+	stack_add_front(&head,stack_new(20));
+	stack_add_front(&head,stack_new(30));
+	stack_add_front(&head,stack_new(40));
+	stack_add_front(&head,stack_new(50));
+
 	selction_sort(&head, &head2);
 	
 
 }
+*/
+/*
+//#include "push_swap.h"
+#include <stdlib.h>
+#include <time.h>
+#include <stdio.h>
+int	main(void)
+{
+	t_node	*head;
+	t_node *head2 = NULL;
+	int		numbers[100];
+	int		i;
+	int		j;
+	int		num;
+	int		duplicate;
 
+	head = NULL;
+	srand(time(NULL));
+	i = 0;
+	while (i < 100)
+	{
+		num = rand() % 1000;
+		duplicate = 0;
+		j = 0;
+		while (j < i)
+		{
+			if (numbers[j] == num)
+				duplicate = 1;
+			j++;
+		}
+		if (!duplicate)
+		{
+			numbers[i] = num;
+			stack_add_front(&head, stack_new(num));
+			i++;
+		}
+	}
+		selction_sort(&head, &head2);
+		while (head)
+		{
+			printf("%d\n", head->value);
+			head = head->next;
+		}
+	
+	return (0);
+}
+*/

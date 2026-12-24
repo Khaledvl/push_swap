@@ -11,10 +11,10 @@
 /* ************************************************************************** */
 #include "push_swap.h"
 
-void	sb(t_stack **b_stack)
+void	sb(t_node **b_stack)
 {
-	t_stack	*next;
-	t_stack	*curr;
+	t_node	*next;
+	t_node	*curr;
 
 	if (!*(b_stack) || !(*b_stack)->next)
 		return ;
@@ -26,10 +26,10 @@ void	sb(t_stack **b_stack)
 	write(1, "sb\n", 3);
 }
 
-void	sa(t_stack **a_stack)
+void	sa(t_node **a_stack)
 {
-	t_stack	*next;
-	t_stack	*curr;
+	t_node	*next;
+	t_node	*curr;
 
 	if (!*(a_stack) || !(*a_stack)->next)
 		return ;
@@ -41,54 +41,54 @@ void	sa(t_stack **a_stack)
 	write(1, "sa\n", 3);
 }
 
-void	ss(t_stack **a_stack, t_stack **b_stack)
+void	ss(t_node **a_stack, t_node **b_stack)
 {
 	sa(a_stack);
 	sb(b_stack);
 	write(1, "ss\n", 3);
 }
 
-void	pa(t_stack **a_stack, t_stack **b_stack)
+void	pa(t_node **a_stack, t_node **b_stack)
 {
-	t_stack	*temp;
+	t_node	*temp;
 
 	if (!*b_stack)
 		return ;
 	temp = *b_stack;
 	*b_stack = (*b_stack)->next;
-	ft_lstadd_front(a_stack, temp);
+	stack_add_front(a_stack, temp);
 	write(1, "pa\n", 3);
 }
 
-void	pb(t_stack **a_stack, t_stack **b_stack)
+void	pb(t_node **a_stack, t_node **b_stack)
 {
-	t_stack	*temp;
+	t_node	*temp;
 
 	if (!*a_stack)
 		return ;
 	temp = *a_stack;
 	*a_stack = (*a_stack)->next;
-	ft_lstadd_front(b_stack, temp);
+	stack_add_front(b_stack, temp);
 	write(1, "pb\n", 3);
 }
 /*
 #include <stdio.h>
 int main()
 {
-	t_stack *head= NULL;
-	t_stack *temp;
-	t_stack *head2= NULL;
-	ft_lstadd_front(&head2,ft_lstnew(1));
-	ft_lstadd_front(&head2,ft_lstnew(2));
-	ft_lstadd_front(&head2,ft_lstnew(3));
-	ft_lstadd_front(&head2,ft_lstnew(4));
+	t_node *head= NULL;
+	t_node *temp;
+	t_node *head2= NULL;
+	stack_add_front(&head2,stack_new(1));
+	stack_add_front(&head2,stack_new(2));
+	stack_add_front(&head2,stack_new(3));
+	stack_add_front(&head2,stack_new(4));
 
 
-	ft_lstadd_front(&head,ft_lstnew(10));
-	ft_lstadd_front(&head,ft_lstnew(20));
-	ft_lstadd_front(&head,ft_lstnew(30));
-	ft_lstadd_front(&head,ft_lstnew(40));
-	ft_lstadd_front(&head,ft_lstnew(50));
+	stack_add_front(&head,stack_new(10));
+	stack_add_front(&head,stack_new(20));
+	stack_add_front(&head,stack_new(30));
+	stack_add_front(&head,stack_new(40));
+	stack_add_front(&head,stack_new(50));
 	
 	sa(&head);
 	sb(&head2);
@@ -109,7 +109,7 @@ int main()
 		free(temp);
 	}
 	printf("\n");
-	t_stack *temp2;
+	t_node *temp2;
 	while (head2 != NULL)
 	{
 		temp2 = head2;

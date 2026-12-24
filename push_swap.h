@@ -6,7 +6,7 @@
 /*   By: kothman <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 16:25:08 by kothman           #+#    #+#             */
-/*   Updated: 2026/12/13 17:51:57 by abdallmo         ###   ########.fr       */
+/*   Updated: 2026/12/24 15:51:17 by abdallmo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,32 +18,35 @@
 # include <stdlib.h>
 # include <unistd.h>
 
-typedef struct s_stack
+typedef struct s_node
 {
 	int				value;
 	int				index;
-	struct s_stack	*next;
-}					t_stack;
+	struct s_node	*next;
+}					t_node;
 
-void				sa(t_stack **a_stack);
-void				sb(t_stack **b_stack);
-void				ss(t_stack **a_stack, t_stack **b_stack);
-void				pa(t_stack **a_stack, t_stack **b_stack);
-void				pb(t_stack **a_stack, t_stack **b_stack);
-void				ra(t_stack **a_stack);
-void				rb(t_stack **b_stack);
-void				rr(t_stack **a_stack, t_stack **b_stack);
-void				rra(t_stack **a_stack);
-void				rrb(t_stack **b_stack);
-void				rrr(t_stack **a_stack, t_stack **b_stack);
-void				ft_lstadd_front(t_stack **lst, t_stack *new);
-t_stack				*ft_lstlast(t_stack *lst);
-void				ft_lstadd_back(t_stack **lst, t_stack *new);
-t_stack				*ft_lstnew(int content);
-void				del_last_lst(t_stack *st);
+void				sa(t_node **a_stack);
+void				sb(t_node **b_stack);
+void				ss(t_node **a_stack, t_node **b_stack);
+void				pa(t_node **a_stack, t_node **b_stack);
+void				pb(t_node **a_stack, t_node **b_stack);
+void				ra(t_node **a_stack);
+void				rb(t_node **b_stack);
+void				rr(t_node **a_stack, t_node **b_stack);
+void				rra(t_node **a_stack);
+void				rrb(t_node **b_stack);
+void				rrr(t_node **a_stack, t_node **b_stack);
+void				stack_add_front(t_node **lst, t_node *new);
+t_node				*stack_last(t_node *lst);
+void				stack_add_back(t_node **lst, t_node *new);
+t_node				*stack_new(int content);
+void				del_stack(t_node *st);
 void				error_exit(void);
 long				ft_atol(char *s);
-unsigned int		ft_lstsize(t_stack *lst);
+unsigned int		stack_size(t_node *lst);
 void				check_args(char **args);
+int					check_sort(t_node **a_stack);
+void				selction_sort(t_node **a_stack, t_node **b_stack);
+int					ft_sqrt(int nb);
 
 #endif
