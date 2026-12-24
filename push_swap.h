@@ -6,7 +6,7 @@
 /*   By: kothman <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 16:25:08 by kothman           #+#    #+#             */
-/*   Updated: 2026/12/23 22:52:27 by kothman          ###   ########.fr       */
+/*   Updated: 2026/12/24 22:06:04 by kothman          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,6 +44,11 @@ void				radix_sort(t_node **a, t_node **b, int size);
 void				assign_index(t_node *stack);
 void				free_stack(t_node **stack);
 int					is_sorted(t_node *stack);
+void				stack_add_front(t_node **lst, t_node *new);
+t_node				*stack_last(t_node *lst);
+void				stack_add_back(t_node **lst, t_node *new);
+t_node				*stack_new(int content);
+void				del_stack(t_node *st);
 int					stack_size(t_node *stack);
 void				free_split(char **arr);
 
