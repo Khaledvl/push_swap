@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: kothman <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/12 16:27:01 by kothman           #+#    #+#             */
-/*   Updated: 2026/12/14 14:19:37 by kothman          ###   ########.fr       */
+/*   Created: 2026/12/23 22:55:19 by kothman           #+#    #+#             */
+/*   Updated: 2026/12/23 22:55:32 by kothman          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,22 +18,11 @@ static void	free_args(char **args, int argc)
 		free_split(args);
 }
 
-static void	print_stack(t_node *stack)
-{
-	while (stack)
-	{
-		ft_putnbr_fd(stack->value, 1);
-		write(1, " ", 1);
-		ft_putnbr_fd(stack->index, 1);
-		write(1, "\n", 1);
-		stack = stack->next;
-	}
-}
-
 int	main(int argc, char **argv)
 {
 	char	**args;
 	t_node	*a;
+	t_node	*b;
 
 	if (argc < 2)
 		return (0);
@@ -51,8 +40,9 @@ int	main(int argc, char **argv)
 	if (!a)
 		error_exit();
 	assign_index(a);
+	b = NULL;
 	if (!is_sorted(a))
-		print_stack(a);
+		radix_sort(&a, &b, stack_size(a));
 	free_stack(&a);
 	return (0);
 }
