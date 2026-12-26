@@ -6,7 +6,7 @@
 /*   By: abdallmo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 14:27:13 by abdallmo          #+#    #+#             */
-/*   Updated: 2026/12/24 16:07:50 by abdallmo         ###   ########.fr       */
+/*   Updated: 2026/12/26 10:59:39 by abdallmo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "push_swap.h"
@@ -175,6 +175,13 @@ int main(void)
     fill_stack(&head);
     chunk_sort(&head, &head2);
 	printf("A size: %d\n", stack_size(head));
+
+	while (head)
+	{
+		printf("%d\n",head->value);
+		head = head->next;
+	}
+
 
  
     if (!head2)
