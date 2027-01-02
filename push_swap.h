@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: kothman <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/12 16:25:08 by kothman           #+#    #+#             */
-/*   Updated: 2027/01/02 13:15:31 by kothman          ###   ########.fr       */
+/*   Created: 2027/01/02 15:33:43 by kothman           #+#    #+#             */
+/*   Updated: 2027/01/02 15:33:51 by kothman          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,6 +56,7 @@ typedef struct s_opts
 	int				bench;
 	int				disorder;
 }					t_opts;
+
 void				sa(t_node **a);
 void				sb(t_node **b);
 void				ss(t_node **a, t_node **b);
@@ -90,5 +91,11 @@ void				print_bench(t_opts *opts);
 void				selction_sort(t_node **a_stack, t_node **b_stack);
 void				chunk_sort(t_node **a_stack, t_node **b_stack);
 int					ft_sqrt(int nb);
+void				rank_compression(t_node **a_stack);
+int					find_idx(t_node **b_stack, int max_index);
+int					max_idx(t_node **b_stack);
+void				sort_3_num(t_node **a_stack);
+float				disorder(t_node **a_stack);
+int					adaptive(t_node **a_stack, t_node **b_stack, int size);
 
 #endif

@@ -22,8 +22,9 @@ int	main(int argc, char **argv)
 {
 	char	**args;
 	t_node	*a;
-	t_node	*b;
+	t_opts	opts;
 
+	parse_options(&argc, &argv, &opts);
 	if (argc < 2)
 		return (0);
 	if (argc == 2)
@@ -40,9 +41,7 @@ int	main(int argc, char **argv)
 	if (!a)
 		error_exit();
 	assign_index(a);
-	b = NULL;
-	if (!is_sorted(a))
-		radix_sort(&a, &b, stack_size(a));
+	sort_stack(&a, &opts);
 	free_stack(&a);
 	return (0);
 }
