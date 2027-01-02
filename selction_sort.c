@@ -6,7 +6,7 @@
 /*   By: abdallmo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 15:59:26 by abdallmo          #+#    #+#             */
-/*   Updated: 2026/12/22 13:18:25 by abdallmo         ###   ########.fr       */
+/*   Updated: 2027/01/01 13:28:48 by abdallmo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "push_swap.h"
@@ -38,46 +38,40 @@ int	check_sort(t_node **a_stack)
 	return (1);
 }
 
-int	min_stack(t_node **st)
+int	min_idx(t_node **st)
 {
-	int		min;
 	t_node	*temp;
+	int		min_idx;
 
 	temp = *st;
-	min = ((temp)->value);
-	while ((temp)->next != NULL)
+	min_idx = temp->index;
+	while (temp->next)
 	{
-		temp = (temp)->next;
-		if (min > ((temp)->value))
-			min = ((temp)->value);
+		temp = temp->next;
+		if (min_idx > temp->index)
+			min_idx = temp->index;
 	}
-	return (min);
+	return (min_idx);
 }
 
 void	selction_sort(t_node **a_stack, t_node **b_stack)
 {
-	int				min;
-	unsigned int	i;
-	unsigned int	size;
+	int	size;
+	int	min;
 
-	i = 0;
-	size = stack_size(*a_stack);
-	if (!*a_stack || (*a_stack)->next == NULL)
-		return ;
-	if (check_sort(a_stack))
-		return ;
-	if ((*a_stack)->next->next == NULL)
+	rank_compression(a_stack);
+	while (*a_stack)
 	{
-		sa(a_stack);
-		return ;
-	}
-	while (i < size)
-	{
-		min = min_stack(a_stack);
-		while (min != (*a_stack)->value)
+		size = stack_size(*a_stack);
+		min = min_idx(a_stack);
+		if ((*a_stack)->index == min)
+		{
+			pb(a_stack, b_stack);
+		}
+		else if (find_idx(a_stack, min) <= (size / 2))
+			ra(a_stack);
+		else
 			rra(a_stack);
-		pb(a_stack, b_stack);
-		i++;
 	}
 	while (*b_stack)
 		pa(a_stack, b_stack);
@@ -97,20 +91,22 @@ int main(void)
 	stack_add_front(&head,stack_new(50));
 
 	selction_sort(&head, &head2);
+	while (head)
+	{
+		head
+	}
 	
 
 }
 */
 /*
-//#include "push_swap.h"
 #include <stdlib.h>
 #include <time.h>
 #include <stdio.h>
 int	main(void)
 {
-	t_node	*head;
-	t_node *head2 = NULL;
-	int		numbers[100];
+	t_node	*head, *head2 = NULL;
+	int		numbers[500];
 	int		i;
 	int		j;
 	int		num;
@@ -119,7 +115,7 @@ int	main(void)
 	head = NULL;
 	srand(time(NULL));
 	i = 0;
-	while (i < 100)
+	while (i < 5)
 	{
 		num = rand() % 1000;
 		duplicate = 0;
@@ -138,6 +134,7 @@ int	main(void)
 		}
 	}
 		selction_sort(&head, &head2);
+	
 		while (head)
 		{
 			printf("%d\n", head->value);

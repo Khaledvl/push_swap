@@ -6,7 +6,7 @@
 /*   By: kothman <marvin@42.fr>                     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 16:25:08 by kothman           #+#    #+#             */
-/*   Updated: 2026/12/24 15:51:17 by abdallmo         ###   ########.fr       */
+/*   Updated: 2027/01/01 13:47:42 by abdallmo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,8 +45,14 @@ void				error_exit(void);
 long				ft_atol(char *s);
 unsigned int		stack_size(t_node *lst);
 void				check_args(char **args);
+void				chunk_sort(t_node **a_stack, t_node **b_stack)
 int					check_sort(t_node **a_stack);
 void				selction_sort(t_node **a_stack, t_node **b_stack);
 int					ft_sqrt(int nb);
+void				rank_compression(t_node **a_stack);
+int					find_idx(t_node **b_stack, int max_index);
+int					max_idx(t_node **b_stack);
+float					disorder(t_node **a_stack)
+
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: abdallmo <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 14:27:13 by abdallmo          #+#    #+#             */
-/*   Updated: 2026/12/26 10:59:39 by abdallmo         ###   ########.fr       */
+/*   Updated: 2026/12/30 17:52:53 by abdallmo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "push_swap.h"
@@ -131,8 +131,6 @@ void	chunk_sort(t_node **a_stack, t_node **b_stack)
 	}
 }
 /*
-//-----------------------------------------------------main 2
-
 #include <stdlib.h>
 #include <time.h>
 #include <stdio.h>
@@ -146,7 +144,7 @@ void fill_stack(t_node **stack)
     int duplicate;
 
     count = 0;
-    while (count < 500)
+    while (count < 100)
     {
         num = (rand() % 20001) - 10000;
         i = 0;
