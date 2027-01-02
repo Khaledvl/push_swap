@@ -15,5 +15,5 @@ void	rrr(t_node **a_stack, t_node **b_stack)
 {
 	rra(a_stack);
 	rrb(b_stack);
-	write(1, "rrr\n", 4);
+	print_op("rrr", RRR);
 }

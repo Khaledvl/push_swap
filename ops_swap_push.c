@@ -23,7 +23,7 @@ void	sb(t_node **b_stack)
 	curr->next = next->next;
 	next->next = curr;
 	*b_stack = next;
-	write(1, "sb\n", 3);
+	print_op("sb", SB);
 }
 
 void	sa(t_node **a_stack)
@@ -38,14 +38,14 @@ void	sa(t_node **a_stack)
 	curr->next = next->next;
 	next->next = curr;
 	*a_stack = next;
-	write(1, "sa\n", 3);
+	print_op("sa", SA);
 }
 
 void	ss(t_node **a_stack, t_node **b_stack)
 {
 	sa(a_stack);
 	sb(b_stack);
-	write(1, "ss\n", 3);
+	print_op("ss", SS);
 }
 
 void	pa(t_node **a_stack, t_node **b_stack)
@@ -57,7 +57,7 @@ void	pa(t_node **a_stack, t_node **b_stack)
 	temp = *b_stack;
 	*b_stack = (*b_stack)->next;
 	stack_add_front(a_stack, temp);
-	write(1, "pa\n", 3);
+	print_op("pa", PA);
 }
 
 void	pb(t_node **a_stack, t_node **b_stack)
@@ -69,7 +69,7 @@ void	pb(t_node **a_stack, t_node **b_stack)
 	temp = *a_stack;
 	*a_stack = (*a_stack)->next;
 	stack_add_front(b_stack, temp);
-	write(1, "pb\n", 3);
+	print_op("pb", PB);
 }
 /*
 #include <stdio.h>
